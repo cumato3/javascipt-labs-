@@ -1,0 +1,6 @@
+{
+  "name": "lab2-grade-analysis",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": { "start": "node report.js" }
+}

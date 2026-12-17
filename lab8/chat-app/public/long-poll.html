@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Long polling чат</title><link rel="stylesheet" href="/style.css"></head>
+<body><main><h1>Comet: long polling</h1><p>Сервер ждёт новое сообщение.</p>
+<input id="message" placeholder="Введите сообщение"><button id="send">Отправить</button><ul id="messages"></ul></main>
+<script src="/chat.js"></script><script>
+let lastId = 0;
+async function poll() {
+  try {
+    const response = await fetch(`/api/poll?lastId=${lastId}`);
+    const fresh = await response.json();
+    if (fresh.length) {
+      renderMessages(fresh, true);
+      lastId = fresh[fresh.length - 1].id;
+    }
+  } catch (error) {
+    console.error("Ошибка long polling:", error);
+    await new Promise(resolve => setTimeout(resolve, 1000));
+  }
+  poll();
+}
+poll();
+</script></body></html>

@@ -1,0 +1,7 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #f5f5f5; color: #222; font-family: Arial, sans-serif; }
+main { width: min(680px, 92%); margin: 40px auto; }
+.card { background: white; padding: 20px; margin: 18px 0; border: 1px solid #ddd; border-radius: 8px; }
+.track { height: 22px; width: 100%; background: #e5e5e5; border-radius: 5px; overflow: hidden; }
+.fill { height: 100%; background: #555; transition: width .1s linear; }
+button { padding: 8px 16px; cursor: pointer; }

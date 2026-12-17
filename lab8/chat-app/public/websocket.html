@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>WebSocket чат</title><link rel="stylesheet" href="/style.css"></head>
+<body><main><h1>WebSocket чат</h1><p id="status">Подключение...</p>
+<input id="message" placeholder="Введите сообщение"><button id="send">Отправить</button><ul id="messages"></ul></main>
+<script>
+const list = document.querySelector("#messages");
+const input = document.querySelector("#message");
+const status = document.querySelector("#status");
+const socket = new WebSocket(`ws://${location.host}`);
+socket.addEventListener("open", () => status.textContent = "Соединение установлено");
+socket.addEventListener("close", () => status.textContent = "Соединение закрыто");
+socket.addEventListener("error", () => status.textContent = "Ошибка соединения");
+socket.addEventListener("message", event => {
+  const message = JSON.parse(event.data);
+  if (!message.text) return;
+  const item = document.createElement("li");
+  item.textContent = `[${message.time}] ${message.text}`;
+  list.append(item);
+});
+function sendMessage() {
+  const text = input.value.trim();
+  if (!text) return;
+  if (socket.readyState !== WebSocket.OPEN) return alert("Соединение ещё не готово");
+  socket.send(JSON.stringify({ text }));
+  input.value = "";
+}
+document.querySelector("#send").addEventListener("click", sendMessage);
+input.addEventListener("keydown", event => { if (event.key === "Enter") sendMessage(); });
+</script></body></html>

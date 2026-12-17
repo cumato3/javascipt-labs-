@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>AJAX чат</title><link rel="stylesheet" href="/style.css"></head>
+<body><main><h1>AJAX: периодический опрос</h1><p>Обновление каждые 2 секунды.</p>
+<input id="message" placeholder="Введите сообщение"><button id="send">Отправить</button><ul id="messages"></ul></main>
+<script src="/chat.js"></script><script>
+async function loadMessages() {
+  const response = await fetch("/api/messages");
+  renderMessages(await response.json());
+}
+loadMessages();
+setInterval(loadMessages, 2000);
+</script></body></html>
