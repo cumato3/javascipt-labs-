@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 
 function ProgressBar({ speed, title }) {
   const [value, setValue] = useState(0);
