@@ -26,3 +26,10 @@ npm install
 npm start
 ```
 Страницы: `http://localhost:3000/ajax.html`, `/long-poll.html`, `/websocket.html`.
+
+## Практика Pull Request
+Выполнена практика работы с GitHub:
+- Создание новой ветки.
+- Внесение изменений в проект.
+- Создание Pull Request.
+- Объединение изменений с основной веткой.
