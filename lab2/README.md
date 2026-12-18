@@ -5,4 +5,6 @@
 
 Запуск: `node report.js` или `npm start`.
 Автор: Vlad
-Работа выполнена в ветке feature/vlad.
+Работа выполнена в ветке feature/vlad. 
+Изменения внесены в отдельной ветке.
+Pull Request создан для демонстрации работы с GitHub.
